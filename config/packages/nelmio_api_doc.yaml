@@ -1,0 +1,48 @@
+nelmio_api_doc:
+    documentation:
+        info:
+            title: Notes API
+            description: API for managing notes
+            version: 1.0.0
+        components:
+            schemas:
+                Note:
+                    type: object
+                    properties:
+                        id:
+                            type: integer
+                            example: 1
+                        title:
+                            type: string
+                            example: Grocery list
+                        content:
+                            type: string
+                            example: Buy milk and bread
+                        createdAt:
+                            type: string
+                            format: date-time
+                            example: '2026-03-31T12:00:00+00:00'
+                NoteInput:
+                    type: object
+                    required:
+                        - title
+                    properties:
+                        title:
+                            type: string
+                            example: Grocery list
+                        content:
+                            type: string
+                            example: Buy milk and bread
+                ValidationError:
+                    type: object
+                    properties:
+                        errors:
+                            type: object
+                            additionalProperties:
+                                type: array
+                                items:
+                                    type: string
+        security: []
+    areas:
+        path_patterns:
+            - ^/api(?!/doc)
